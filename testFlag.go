@@ -11,7 +11,8 @@ func TestInput(args []string) {
 	var file string
 	var text string
 	var sortie string
-	if len(args) > 3 || len(args) == 0 {
+	var tes string
+	if len(args) > 4 || len(args) == 0 {
 		fmt.Println("Usage: [OPTION] [STRING] [BANNER]")
 		os.Exit(0)
 	}
@@ -57,7 +58,7 @@ func TestInput(args []string) {
 	if HasFlagcol(arg1) {
 		sortie = RecupFileColor(arg1)
 		fmt.Println(sortie)
-		if len(args) > 3 || len(args) < 1 {
+		if len(args) > 4 || len(args) < 1 {
 			fmt.Println("usage: [OPTION] [STRING] [BANNER]")
 			return
 		}
@@ -65,14 +66,36 @@ func TestInput(args []string) {
 		if len(args) == 2 {
 			text = args[1]
 			file = "standard"
+			Alaligne(text)
+			dict, _ := Read(file +".txt")
+			(PrintTermColore(text, dict, sortie))
 		}
 		if len(args) == 3 {
-			text = args[1]
-			file = args[2]
+			text = args[2]
+			tes = args[1]
+			if text != "standard" && text != "thinkertoy" && text != "shadow" {
+				Alaligne(text)
+				dict, _ := Read("standard.txt")
+				(PrintTermColor(text, dict, sortie, tes))
+			}else{
+				Alaligne(tes)
+				dict, err := Read(text +".txt")
+				if err != nil {
+					
+				}
+				(PrintTermColore(tes, dict, sortie))
+			}
+
 		}
-		Alaligne(text)
-		dict, _ := Read(file + ".txt")
-		(PrintTermColor(text, dict, sortie))
+		if len(args) == 4 {
+			tes = args[1]
+			text = args[2]
+			file = args[3]
+			Alaligne(text)
+			dict, _ := Read(file +".txt")
+			(PrintTermColor(text, dict, sortie,tes))
+		}
+		
 
 	} else {
 		var file, text string
