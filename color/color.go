@@ -1,4 +1,4 @@
-package main
+package color
 
 // Color est une fonction qui renvoie une séquence d'échappement de la couleur nécessaire
 func Color(color string) string {

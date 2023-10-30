@@ -48,16 +48,16 @@ func PrintArt(s string, tab map[rune][]string, sortie string) {
 		} else {
 			//Parcour chaque ligne d map avec comme taille max 8
 			for i := 0; i < 8; i++ {
-				spc:=false
+				spc := false
 				//Parcourir chaque ligne du caractère
 
 				for _, x := range line {
-					if x<' ' || x>'~'{
-						spc=true
+					if x < ' ' || x > '~' {
+						spc = true
 					}
-	
+
 				}
-				if spc{
+				if spc {
 					fmt.Println("Presence d'un caractere non supporté")
 					os.Exit(0)
 				}
@@ -71,4 +71,3 @@ func PrintArt(s string, tab map[rune][]string, sortie string) {
 	}
 	fmt.Fprintln(file)
 }
-

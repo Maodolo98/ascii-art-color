@@ -1,6 +1,7 @@
 package main
 
 import (
+	"ascii-art-color/color"
 	"fmt"
 	"os"
 	"strings"
@@ -20,8 +21,12 @@ func TestInput(args []string) {
 		text = args[0]
 		file = "standard"
 		Alaligne(text)
-		dict, _ := Read(file + ".txt")
-		
+		dict, err := Read("./baner/" + file + ".txt")
+		if err != nil {
+			fmt.Println(err.Error())
+			return
+		}
+
 		PrintTerm(text, dict)
 		os.Exit(0)
 		//return
@@ -50,7 +55,11 @@ func TestInput(args []string) {
 				file = args[2]
 			}
 			Alaligne(text)
-			dict, _ := Read(file + ".txt")
+			dict, err := Read("./baner/" + file + ".txt")
+			if err != nil {
+				fmt.Println(err.Error())
+				return
+			}
 			(PrintArt(text, dict, sortie))
 
 		}
@@ -62,28 +71,33 @@ func TestInput(args []string) {
 			fmt.Println("usage: [OPTION] [STRING] [BANNER]")
 			return
 		}
-	
+
 		if len(args) == 2 {
 			text = args[1]
 			file = "standard"
 			Alaligne(text)
-			dict, _ := Read(file +".txt")
-			(PrintTermColore(text, dict, sortie))
+			dict, err := Read("./baner/" + file + ".txt")
+			if err != nil {
+				fmt.Println(err.Error())
+				return
+			}
+			(color.PrintTermColore(text, dict, sortie))
 		}
 		if len(args) == 3 {
 			text = args[2]
 			tes = args[1]
 			if text != "standard" && text != "thinkertoy" && text != "shadow" {
 				Alaligne(text)
-				dict, _ := Read("standard.txt")
-				(PrintTermColor(text, dict, sortie, tes))
-			}else{
+				dict, _ := Read("./baner/standard.txt")
+				(color.PrintTermColor(text, dict, sortie, tes))
+			} else {
 				Alaligne(tes)
-				dict, err := Read(text +".txt")
+				dict, err := Read("./baner/" + text + ".txt")
 				if err != nil {
-					
+					fmt.Println(err.Error())
+					return
 				}
-				(PrintTermColore(tes, dict, sortie))
+				(color.PrintTermColore(tes, dict, sortie))
 			}
 
 		}
@@ -92,10 +106,13 @@ func TestInput(args []string) {
 			text = args[2]
 			file = args[3]
 			Alaligne(text)
-			dict, _ := Read(file +".txt")
-			(PrintTermColor(text, dict, sortie,tes))
+			dict, err := Read("./baner/" + file + ".txt")
+			if err != nil {
+				fmt.Println(err.Error())
+				return
+			}
+			(color.PrintTermColor(text, dict, sortie, tes))
 		}
-		
 
 	} else {
 		var file, text string
@@ -122,7 +139,11 @@ func TestInput(args []string) {
 			file = args[1]
 		}
 		Alaligne(text)
-		dict, _ := Read(file + ".txt")
+		dict, err := Read("./baner/" + file + ".txt")
+		if err != nil {
+			fmt.Println(err.Error())
+			return
+		}
 		PrintTerm(text, dict)
 	}
 

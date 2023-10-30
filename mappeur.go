@@ -9,7 +9,7 @@ import (
 
 func Read(file string) (map[rune][]string, error) {
 	var test bool = false
-	ch := []string{"standard.txt", "shadow.txt", "thinkertoy.txt"}
+	ch := []string{"./baner/standard.txt", "./baner/shadow.txt", "./baner/thinkertoy.txt"}
 
 	for _, x := range ch {
 		if file == x {
