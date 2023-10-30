@@ -30,7 +30,7 @@ func TestInput(args []string) {
 
 	if HasFlag(arg1) {
 		sortie = RecupFile(arg1)
-		fmt.Println(sortie)
+		//fmt.Println(sortie)
 
 		if !VerifExtension(sortie, "txt") {
 			fmt.Println("File extension error : use .txt")
@@ -57,7 +57,7 @@ func TestInput(args []string) {
 	}
 	if HasFlagcol(arg1) {
 		sortie = RecupFileColor(arg1)
-		fmt.Println(sortie)
+		//fmt.Println(sortie)
 		if len(args) > 4 || len(args) < 1 {
 			fmt.Println("usage: [OPTION] [STRING] [BANNER]")
 			return

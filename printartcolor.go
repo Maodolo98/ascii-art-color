@@ -7,6 +7,17 @@ import (
 )
 
 func PrintTermColor(s string, tab map[rune][]string, col string, tes string) {
+	tabColor := []string{"red","white","black","green","blue","yellow","pink","grey","purple","brown","orange","cyan","nil"}
+	for _, re := range tabColor{
+		if col == re {
+			break
+			} 
+		if re == "nil" {
+			fmt.Println("color non prise en compte")
+			os.Exit(0)
+		}
+	}
+	
 
 	var lines []string
 
@@ -38,17 +49,6 @@ func PrintTermColor(s string, tab map[rune][]string, col string, tes string) {
 					} else {
 						fmt.Print("\u001b[38;2;255;255;255m" +tab[x][j])
 					}
-					// for _, ch := range tes {
-					// 	// fmt.Println(string(x),string(ch))
-					// 	if ch == x {
-					// 		fmt.Print(Color(col), tab[x][j])
-					// 		break
-					// 	}
-					// 	// else {
-					// 	// 	fmt.Print("\u001b[38;2;255;255;255m"+tab[x][j])
-					// 	// 	break
-					// 	// }
-					// }
 
 				}
 				fmt.Println()
@@ -59,6 +59,16 @@ func PrintTermColor(s string, tab map[rune][]string, col string, tes string) {
 	}
 }
 func PrintTermColore(s string, tab map[rune][]string, col string) {
+	tabColor := []string{"red","white","black","green","blue","yellow","pink","grey","purple","brown","orange","cyan","nil"}
+	for _, re := range tabColor{
+		if col == re {
+			break
+			} 
+		if re == "nil" {
+			fmt.Println("color no prise en compte ")
+			os.Exit(0)
+		}
+	}
 	var lines []string
 	lines = strings.Split(strings.ReplaceAll(s, "\\n", "\n"), "\n")
 	for _, line := range lines {
