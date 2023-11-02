@@ -1,22 +1,28 @@
-package main
+package outils
 
 import (
 	"fmt"
 	"os"
+
 	"strings"
 )
 
 func PrintArt(s string, tab map[rune][]string, sortie string) {
 	var file *os.File
 	var error error
+	path := "./output/" + sortie
 	if sortie == "" {
-		fmt.Println("none file usage : [OPTION] [STRING] [BANNER]")
-		os.Exit(0)
+		fmt.Println("usage :go run . [OPTION] [STRING]")
+		fmt.Println()
+		fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
+		return
 	} else {
-		file, error = os.Create(sortie)
+		file, error = os.Create(path)
 		if error != nil {
-			fmt.Println("impossible de creer le fichier")
-			os.Exit(0)
+			fmt.Println("usage :go run . [OPTION] [STRING]")
+			fmt.Println()
+			fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
+			return
 		}
 
 	}

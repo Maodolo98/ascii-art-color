@@ -1,4 +1,4 @@
-package main
+package outils
 
 import (
 	"fmt"
@@ -18,8 +18,10 @@ func Read(file string) (map[rune][]string, error) {
 		}
 	}
 
-	if test==false {
-		fmt.Print("verifie le template")
+	if !test {
+		fmt.Println("usage :go run . [OPTION] [STRING]")
+		fmt.Println()
+		fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 		os.Exit(0)
 	}
 

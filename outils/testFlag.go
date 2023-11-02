@@ -1,4 +1,4 @@
-package main
+package outils
 
 import (
 	"ascii-art-color/color"
@@ -14,7 +14,9 @@ func TestInput(args []string) {
 	var sortie string
 	var tes string
 	if len(args) > 4 || len(args) == 0 {
-		fmt.Println("Usage: [OPTION] [STRING] [BANNER]")
+		fmt.Println("usage :go run . [OPTION] [STRING]")
+		fmt.Println()
+		fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 		os.Exit(0)
 	}
 	if len(args) == 1 && !HasFlag(args[0]) {
@@ -38,11 +40,15 @@ func TestInput(args []string) {
 		//fmt.Println(sortie)
 
 		if !VerifExtension(sortie, "txt") {
-			fmt.Println("File extension error : use .txt")
+			fmt.Println("usage :go run . [OPTION] [STRING]")
+			fmt.Println()
+			fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 			os.Exit(0)
 		} else {
 			if len(args) > 3 || len(args) < 1 {
-				fmt.Println("usage: [OPTION] [STRING] [BANNER]")
+				fmt.Println("usage :go run . [OPTION] [STRING]")
+				fmt.Println()
+				fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 				return
 			}
 
@@ -61,6 +67,7 @@ func TestInput(args []string) {
 				return
 			}
 			(PrintArt(text, dict, sortie))
+			return
 
 		}
 	}
@@ -68,7 +75,9 @@ func TestInput(args []string) {
 		sortie = RecupFileColor(arg1)
 		//fmt.Println(sortie)
 		if len(args) > 4 || len(args) < 1 {
-			fmt.Println("usage: [OPTION] [STRING] [BANNER]")
+			fmt.Println("usage :go run . [OPTION] [STRING]")
+			fmt.Println()
+			fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 			return
 		}
 
@@ -119,14 +128,16 @@ func TestInput(args []string) {
 
 		args := os.Args[1:]
 		if len(args) > 2 {
-			fmt.Println("usage: [STRING] [BANNER]")
-			fmt.Println("\n" + "EX: go run . something standard")
+			fmt.Println("usage :go run . [OPTION] [STRING]")
+			fmt.Println()
+			fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 			return
 		}
 
 		if len(args) < 1 {
-			fmt.Println("usage: [STRING] [BANNER]")
-			fmt.Print("\n" + "EX: go run . something standard")
+			fmt.Println("usage :go run . [OPTION] [STRING]")
+			fmt.Println()
+			fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 			return
 		}
 
@@ -153,7 +164,9 @@ func HasFlag(s string) bool {
 	if strings.HasPrefix(s, "--output=") {
 		return true
 	} else if (strings.HasPrefix(s, "--output=")) && len(os.Args) != 1 {
-		fmt.Println("usage: [OPTION] [STRING] [BANNER]")
+		fmt.Println("usage :go run . [OPTION] [STRING]")
+		fmt.Println()
+		fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 		os.Exit(0)
 	}
 	return false
@@ -163,7 +176,9 @@ func HasFlagcol(s string) bool {
 	if strings.HasPrefix(s, "--color=") {
 		return true
 	} else if (strings.HasPrefix(s, "--color=")) && len(os.Args) != 1 {
-		fmt.Println("usage: [OPTION] [STRING] [BANNER]")
+		fmt.Println("usage :go run . [OPTION] [STRING]")
+		fmt.Println()
+		fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 		os.Exit(0)
 	}
 	return false
@@ -175,7 +190,9 @@ func RecupFile(arg1 string) string {
 		file += string(arg1[i])
 	}
 	if file == ".txt" {
-		fmt.Println("file can't be empty")
+		fmt.Println("usage :go run . [OPTION] [STRING]")
+		fmt.Println()
+		fmt.Println("EX: go run . --color=<color> <letters to be colored> 'something'")
 		os.Exit(0)
 	}
 	return file
